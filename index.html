@@ -82,7 +82,7 @@ days();document.addEventListener("visibilitychange",days);
  $("again").addEventListener("click",show);if(r.classList.contains("gift"))show()}
 // kvíz
 let NEVEK=["",""];
-{const Q=["Ki szeretett bele előbb a másikba?","Ki kezdeményezte az első csókot?","Kinek az ötlete volt az első közös síelésünk?","Ki lopja el éjjel a takarót?","Ki kér előbb bocsánatot egy vita után?","Ki nevetteti meg többször a másikat?"],KEY="sieles-kviz-2",z=$("quiz"),zero=()=>({n:["",""],a:[[],[]],s:"start"});let q=zero();
+{const Q=["Ki a bátrabb a pályán?","Ki nevet jobban, ha a másik elesik?","Ki kel fel előbb, hogy elsők legyünk a felvonónál?","Ki vár többet a másikra a pálya alján?","Ki akar előbb beülni egy forralt borra?","Ki téved el előbb, pályatérképpel a kezében?"],KEY="sieles-kviz-3",z=$("quiz"),zero=()=>({n:["",""],a:[[],[]],s:"start"});let q=zero();
  try{q=JSON.parse(localStorage.getItem(KEY))||q}catch{}
  const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e},btn=(t,f,c="")=>el("button",{type:"button",textContent:t,className:c,onclick:f});
  function paint(focus){try{localStorage.setItem(KEY,JSON.stringify(q))}catch{}
@@ -95,7 +95,7 @@ let NEVEK=["",""];
   else if(q.s==="end"){const k=Q.filter((_,i)=>q.a[0][i]===q.a[1][i]).length;
    o=[el("h3",{className:"qq",tabIndex:-1,textContent:k===Q.length?`Mind a ${k} kérdésben egyetértetek!`:k?`${Q.length} kérdésből ${k} esetben egyetértetek.`:"Egyik kérdésben sem értetek egyet."}),
     el("ol",{},...Q.map((t,i)=>{const [a,b]=[q.a[0][i],q.a[1][i]];return el("li",{},el("b",{textContent:t}),a===b?`Mindkettőtök szerint: ${q.n[a]}`:`${q.n[0]} szerint: ${q.n[a]}. ${q.n[1]} szerint: ${q.n[b]}.`)})),
-    el("p",{textContent:"Ahol mást válaszoltatok, ott jöhet a magyarázat."}),
+    el("p",{textContent:"Készítsetek róla képernyőképet, és az út végén nézzétek meg, kinek lett igaza."}),
     el("div",{className:"row"},el("a",{className:"pri",href:"#szavazas",textContent:"Jöhet a szavazás"}),btn("Kvíz újra",()=>{q={...zero(),n:q.n};paint(1)}))]}
   else{const i=q.a[w].length;o=[el("p",{textContent:`${q.n[w]} válaszol, ${i+1}. kérdés, összesen ${Q.length}`}),el("h3",{className:"qq",tabIndex:-1,textContent:Q[i]}),
     el("div",{className:"two"},...q.n.map((n,j)=>btn(n,()=>{q.a[w].push(j);if(q.a[w].length===Q.length)q.s=w?"end":"pass";paint(1)}))),el("div",{className:"row"},...(i?[btn("Vissza",()=>{q.a[w].pop();paint(1)})]:[]))]}
