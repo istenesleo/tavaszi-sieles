@@ -80,6 +80,9 @@ button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #3c638c;back
 .ph.map figcaption{right:auto;left:12px;bottom:12px;padding:8px 12px;border-radius:6px;background:#0b1420d9;max-width:min(60cqw,420px)}.ph.map figcaption span{font:clamp(14px,2.6cqh,30px)/1.25 Calibri,Carlito,system-ui,sans-serif}.ph.map figcaption b,.ph.map small{font-size:clamp(12px,2.2cqh,24px)}
 @media(orientation:landscape){.ph.map figcaption{max-width:18cqw}}
 
+.fd{display:none}@media(pointer:coarse) and (orientation:portrait){.fd{display:inline}.fk{display:none}}
+@media(orientation:landscape) and (max-height:500px){html{scroll-padding-top:8px}nav{position:static}#res{scroll-margin-top:8px}.sc{max-width:min(560px,calc(64vh*16/9))}.v{padding-block:16px}#quiz{min-height:0}#kviz .v{min-height:calc(100svh - 16px)}.bkp{scroll-margin-top:8px}}
+
 @media(max-width:800px){.tip{display:block;padding-inline:16px}.scroll{cursor:zoom-in}main{padding-inline:0}section{margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style><script>try{if(!location.hash&&!localStorage.getItem("sieles-doboz"))document.documentElement.classList.add("gift")}catch{}</script></head><body><div id="gift" role="dialog" aria-modal="true" aria-label="Karácsonyi ajándék"><canvas aria-hidden="true"></canvas>
 <div class="ga"><h2>Boldog karácsonyt!</h2><button id="box" type="button" aria-label="Ajándék kicsomagolása"><svg viewBox="0 0 300 300" aria-hidden="true"><g class="all">
@@ -87,7 +90,7 @@ button{font:inherit;cursor:pointer;min-height:44px;border:1px solid #3c638c;back
 <g class="lid"><rect x="28" y="100" width="244" height="46" rx="4" fill="#fff"/><rect x="28" y="140" width="244" height="6" fill="#dfe8e4"/><rect x="132" y="100" width="36" height="46" fill="#d6383d"/></g>
 <g class="bl"><path d="M144 96C114 104 84 106 54 104l12 12-9 15C90 134 126 124 150 106Z" fill="#8f1c22"/><path d="M150 96C126 54 69 39 57 69 48 99 102 117 150 102Z" fill="#c1272d"/><path d="M141 96C120 75 84 63 75 78 72 93 111 105 141 99Z" fill="#8f1c22"/></g>
 <g class="br"><path d="M156 96C186 104 216 106 246 104l-12 12 9 15C210 134 174 124 150 106Z" fill="#8f1c22"/><path d="M150 96C174 54 231 39 243 69 252 99 198 117 150 102Z" fill="#c1272d"/><path d="M159 96C180 75 216 63 225 78 228 93 189 105 159 99Z" fill="#8f1c22"/></g>
-<rect class="kn" x="134" y="80" width="32" height="34" rx="9" fill="#d6383d"/></g></svg></button><p>Koppints a dobozra!</p></div>
+<rect class="kn" x="134" y="80" width="32" height="34" rx="9" fill="#d6383d"/></g></svg></button><p><span class="fd">Fordítsd el a telefont, aztán koppints a dobozra!</span><span class="fk">Koppints a dobozra!</span></p></div>
 <div class="gb"><img src="d/par.jpg" width="900" height="1200" alt="Közös fotó síszemüvegben, havas hegyek előtt"><h2 tabindex="-1">Síelni megyünk!</h2><p>Már csak azt kell eldöntenünk, hová.</p><button id="go" type="button">Nézzük!</button></div></div>
 
 <nav aria-label="Úticélok"><a href="#dia-2">Térkép</a><a href="#dia-3">Áttekintés</a><a href="#dia-4">Pályák</a><a href="#dia-5">Jasná</a><a href="#dia-11">Bad Gastein</a><a href="#dia-16">Kaprun</a><a href="#kviz">Kvíz</a><a href="#szavazas">Szavazás</a><a href="#tartalekok">Tartalékok</a></nav><main><h1>Hová síeljünk tavasszal kettesben?</h1><div class="top"><div class="days" id="days"></div><button id="tvb" type="button">Diavetítés</button></div><p class="tip">Koppints egy diára a nagyításhoz, vagy fordítsd el a telefont.</p>
@@ -110,7 +113,7 @@ days();document.addEventListener("visibilitychange",days);
 // ajándékdoboz
 {const g=$("gift"),r=document.documentElement,rest=[document.querySelector("nav"),document.querySelector("main")];let stop=()=>{};
  const show=()=>{r.classList.add("gift");g.classList.remove("open","bye");$("box").classList.remove("go");rest.forEach(e=>e.inert=true);stop=snow(g.querySelector("canvas"),70,0);$("box").focus({preventScroll:true,focusVisible:false})};
- $("box").addEventListener("click",()=>{if($("box").classList.contains("go"))return;$("box").classList.add("go");setTimeout(()=>{g.classList.add("open");g.querySelector(".gb h2").focus({preventScroll:true})},calm?0:1450)});
+ $("box").addEventListener("click",()=>{if($("box").classList.contains("go"))return;$("box").classList.add("go");dispatchEvent(new Event("telefon"));setTimeout(()=>{g.classList.add("open");g.querySelector(".gb h2").focus({preventScroll:true})},calm?0:1450)});
  $("go").addEventListener("click",()=>{try{localStorage.setItem("sieles-doboz","1")}catch{}rest.forEach(e=>e.inert=false);scrollTo({top:0,behavior:"instant"});g.classList.add("bye");setTimeout(()=>{r.classList.remove("gift");stop()},calm?0:500)});
  $("again").addEventListener("click",show);if(r.classList.contains("gift"))show()}
 // kvíz
@@ -153,13 +156,15 @@ function scratch(box,done){const c=box.querySelector("canvas"),x=c.getContext("2
  const won=()=>n>VOTE&&n<=VOTE+3;
  // a szavazás diáján a nyilak a győztes képei között lépnek; a győztes diája után nincs tovább
  const leave=id=>{close();$(id).scrollIntoView({behavior:"instant"})};
- const step=d=>{if(first)full();
+ const step=d=>{if(first||touch)full();
   if(gal){const {name,i}=gal,j=i+d;if(PH[name][j])return photo(name,j);if(only)return close();if(d<0)return go(n);if(solo&&n>VOTE+3)return go(VOTE-1);if(n===LAST)return;return go(n+1)}
   if(d>0&&AFTER[n])return photo(AFTER[n],0);if(d<0&&AFTER[n-1]&&!(solo&&n===VOTE+4)){n--;return photo(AFTER[n],PH[AFTER[n]].length-1)}
   if(solo&&n===VOTE-1&&d>0)return leave("kviz");if(solo&&won())return leave("res");if(solo&&n===VOTE+4&&d<0)return go(VOTE-1);if(n===VOTE){const a=[...st.querySelectorAll("a")],i=a.indexOf(document.activeElement)+d;if(i<0)return go(n-1);a[Math.min(i,a.length-1)].focus();return}if(won()){if(d<0)go(VOTE);return}go(n+d)};
- const full=()=>{first=false;if(!document.fullscreenElement)tv.requestFullscreen?.().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{});navigator.wakeLock?.request("screen").then(l=>lock=l).catch(()=>{})};
+ const full=()=>{first=false;if(!document.fullscreenElement)(touch?document.documentElement:tv).requestFullscreen?.().then(()=>screen.orientation?.lock?.("landscape")).catch(()=>{});if(!lock||lock.released)navigator.wakeLock?.request("screen").then(l=>lock=l).catch(()=>{})};
  const touch=matchMedia("(pointer:coarse)").matches,open=(one,k=1)=>{solo=one;only=false;first=true;tv.hidden=false;document.documentElement.style.overflow="hidden";go(k);if(k===1)say(touch?"Koppints a lapozáshoz, vagy húzd az ujjad":"Lapozás: nyilak vagy kattintás. Kilépés: Esc.");else hint.classList.add("off")};
- const close=()=>{clearTimeout(gt);gal=null;tv.hidden=true;document.documentElement.style.overflow="";lock?.release();if(document.fullscreenElement)document.exitFullscreen();if(location.hash==="#tv")history.replaceState(null,"",location.pathname);st.replaceChildren()};
+ const close=()=>{clearTimeout(gt);gal=null;tv.hidden=true;document.documentElement.style.overflow="";if(!touch)lock?.release();if(document.fullscreenElement===tv)document.exitFullscreen();if(location.hash==="#tv")history.replaceState(null,"",location.pathname);st.replaceChildren()};
+ // telefonon a doboz kibontásától az este végéig teljes képernyő, és nem alszik el a kijelző
+ addEventListener("telefon",()=>{if(touch){full();first=true}});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&lock?.released)navigator.wakeLock.request("screen").then(l=>lock=l).catch(()=>{})});
  for(const b of ["tvb","go"])$(b).addEventListener("click",()=>{open(true);full()});
  $("x").addEventListener("click",e=>{e.stopPropagation();close()});
  document.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;const {g,i}=b.dataset;open(true,1);only=true;hint.classList.add("off");photo(g,+i);full()});
@@ -174,7 +179,7 @@ function scratch(box,done){const c=box.querySelector("canvas"),x=c.getContext("2
  // az érintést itt kezeljük, mert húzás után a böngésző elnyelné a következő koppintást
  tv.addEventListener("touchend",e=>{if(sx===null)return;const x=e.changedTouches[0].clientX,d=x-sx,a=e.target.closest("a");sx=null;if(e.target.closest("#x"))return;e.preventDefault();
   if(Math.abs(d)>50)step(d<0?1:-1);else if(a)go(+a.hash.slice(5));else step(x<innerWidth*.3?-1:1)});
- document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&!tv.hidden)close()});
+ document.addEventListener("fullscreenchange",()=>{if(!touch&&!document.fullscreenElement&&!tv.hidden)close()});
  addEventListener("keydown",e=>{if(tv.hidden||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,a=document.activeElement;
   if(["ArrowRight","ArrowDown","PageDown"," "].includes(k)){e.preventDefault();step(1)}else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(k)){e.preventDefault();step(-1)}
   else if(k==="Enter"){if(!st.contains(a)){e.preventDefault();step(1)}}else if(k==="Home")go(1);else if(k==="f"||k==="F")full();else if(k==="Escape")close()});
@@ -203,7 +208,7 @@ function draw(){
  try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}
 }
 $("cards").innerHTML=N.map((n,i)=>`<div class="c"><h3>${n}<button type="button" class="see" data-g="${n}" data-i="0">Képek</button></h3>${K.map((k,j)=>`<div class="k" role="group" aria-label="${n}, ${k}"><b>${k}</b><div class="r">${[1,2,3,4,5].map(x=>`<button type="button" data-p="${i}-${j}-${x}">${x}</button>`).join("")}</div></div>`).join("")}</div>`).join("");
-$("cards").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const [n,k,x]=b.dataset.p.split("-").map(Number);st.v[[st.who,n,k].join("-")]=x;draw()});
+$("cards").addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const [n,k,x]=b.dataset.p.split("-").map(Number),R=()=>$("res").querySelector("canvas,#next"),had=R();st.v[[st.who,n,k].join("-")]=x;draw();if(!had&&R())$("res").scrollIntoView()});
 for(const w of [0,1])$("p"+w).addEventListener("click",()=>{st.who=w;draw()});
 $("reset").addEventListener("click",()=>{st=zero();draw()});draw();
 document.querySelectorAll(".scroll").forEach(d=>d.addEventListener("click",ev=>{if(innerWidth<=800&&!ev.target.closest("a"))d.classList.toggle("big")}));
